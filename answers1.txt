@@ -1,0 +1,21 @@
+[-] Einzahlung | [+] Auszahlung | [-] Einnahme | [-] Ausgabe | [-] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [-] A. zweckmäßig | [-] Ertrag | [-] Grundkosten | [-] Zusatzkosten 
+[-] Einzahlung | [+] Auszahlung | [-] Einnahme | [+] Ausgabe | [-] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [+] A. zweckmäßig | [-] Ertrag | [-] Grundkosten | [-] Zusatzkosten 
+[-] Einzahlung | [+] Auszahlung | [-] Einnahme | [+] Ausgabe | [+] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [-] A. zweckmäßig | [-] Ertrag | [-] Grundkosten | [-] Zusatzkosten 
+[+] Einzahlung | [-] Auszahlung | [-] Einnahme | [-] Ausgabe | [-] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [-] A. zweckmäßig | [-] Ertrag | [-] Grundkosten | [-] Zusatzkosten 
+[-] Einzahlung | [-] Auszahlung | [-] Einnahme | [-] Ausgabe | [-] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [+] A. zweckmäßig | [-] Ertrag | [+] Grundkosten 2000 | [+] Zusatzkosten 500 
+[-] Einzahlung | [-] Auszahlung | [-] Einnahme | [+] Ausgabe | [-] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [+] A. zweckmäßig | [-] Ertrag | [+] Grundkosten | [-] Zusatzkosten 
+[-] Einzahlung | [+] Auszahlung | [-] Einnahme | [+] Ausgabe | [-] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [-] A. zweckmäßig | [-] Ertrag | [-] Grundkosten | [-] Zusatzkosten 
+[-] Einzahlung | [+] Auszahlung | [-] Einnahme | [+] Ausgabe | [-] A. betriebsfremd | [+] A. periodenfremd | [-] A. außerordentl. | [-] A. zweckmäßig | [-] Ertrag | [-] Grundkosten | [-] Zusatzkosten 
+[-] Einzahlung | [+] Auszahlung | [-] Einnahme | [-] Ausgabe | [-] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [-] A. zweckmäßig | [-] Ertrag | [-] Grundkosten | [-] Zusatzkosten 
+[-] Einzahlung | [-] Auszahlung | [-] Einnahme | [-] Ausgabe | [-] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [-] A. zweckmäßig | [-] Ertrag | [-] Grundkosten | [+] Zusatzkosten 
+[-] Einzahlung | [+] Auszahlung | [-] Einnahme | [+] Ausgabe | [-] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [+] A. zweckmäßig | [-] Ertrag | [+] Grundkosten | [-] Zusatzkosten 
+[-] Einzahlung | [+] Auszahlung | [-] Einnahme | [+] Ausgabe | [-] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [+] A. zweckmäßig | [-] Ertrag | [-] Grundkosten | [-] Zusatzkosten
+[-] Einzahlung | [-] Auszahlung | [-] Einnahme | [-] Ausgabe | [-] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [+] A. zweckmäßig | [-] Ertrag | [+] Grundkosten 5000 | [+] Zusatzkosten 500
+[+] Einzahlung | [-] Auszahlung | [+] Einnahme | [-] Ausgabe | [-] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [-] A. zweckmäßig | [+] Ertrag | [-] Grundkosten | [-] Zusatzkosten 
+[-] Einzahlung | [+] Auszahlung | [-] Einnahme | [+] Ausgabe | [-] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [+] A. zweckmäßig | [-] Ertrag | [-] Grundkosten | [-] Zusatzkosten 
+[-] Einzahlung | [-] Auszahlung | [-] Einnahme | [-] Ausgabe | [-] A. betriebsfremd | [-] A. periodenfremd | [+] A. außerordentl. | [-] A. zweckmäßig | [-] Ertrag | [-] Grundkosten | [-] Zusatzkosten 
+[-] Einzahlung | [-] Auszahlung | [+] Einnahme 1200 | [-] Ausgabe | [-] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [+] A. zweckmäßig 600 | [+] Ertrag 1200 | [+] Grundkosten 600 | [-] Zusatzkosten 
+[+] Einzahlung 1080 | [-] Auszahlung | [-] Einnahme | [+] Ausgabe 120 | [-] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [+] A. zweckmäßig 120 | [-] Ertrag | [+] Grundkosten 120 | [-] Zusatzkosten 
+[-] Einzahlung | [-] Auszahlung | [-] Einnahme | [-] Ausgabe | [+] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [-] A. zweckmäßig | [-] Ertrag | [+] Grundkosten | [-] Zusatzkosten 
+[-] Einzahlung | [+] Auszahlung | [-] Einnahme | [+] Ausgabe | [-] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [+] A. zweckmäßig | [-] Ertrag | [+] Grundkosten | [-] Zusatzkosten 
+[-] Einzahlung | [+] Auszahlung | [-] Einnahme | [-] Ausgabe | [-] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [+] A. zweckmäßig | [-] Ertrag | [-] Grundkosten | [+] Zusatzkosten 

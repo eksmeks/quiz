@@ -1,0 +1,21 @@
+A) Bezahlung einer Rechnung in Höhe von EUR 1.000,--
+B) Bezahlung von Löhnen in Höhe von EUR 2.000,--
+C) Zahlung einer Geldspende in Höhe von EUR 1.500,--
+D) Kreditaufnahme in Höhe von EUR 400,--
+E) Kalkulatorische Abschreibung in Höhe von EUR 2.500,-- bei bilanzieller AfA in Höhe von EUR 2.000,--
+F) Kauf von Rohstoffen auf Ziel und sofortigen Verbrauch in Höhe von EUR 500,--
+G) Barkauf von Rohstoffen mit anschließendem Verbleib im Lager in Höhe von 3.000,--
+H) Steuernachzahlung für das Vorjahr in Höhe von 1.000,--
+I) Tilgung eines Annuitätendarlehens von 2.000,--
+J) Kalkulatorischer Unternehmerlohn im Umfang von 800,--
+K) Körperschaftssteuer in Höhe von 1.500,-- wird gezahlt
+L) Mietzahlung für Firmengebäude in Höhe von 8.000,--
+A2) Abschreibung eines Fahrzeuges aus dem Fuhrpark um EUR 5.000,- (kalkulatorische Abschreibung in Höhe von EUR 5.500,--)
+B2) Verkauf eines alten PKW, der bereits bilanziell und kalkulatorisch vollständig abgeschrieben war, für einen Restwert von EUR 1.100,--
+C2) Einkauf und sofortige Bezahlung von Waren im Wert von EUR 1.000,--. Die Waren werden erst später verkauft. 
+D2) Zerstörung von 40% der Waren (1000€) durch Brand 
+E2) Verkauf der verbleibenden Waren auf Ziel für 1.200,--
+F2) Bezahlung der auf Ziel verkauften Waren (1200€), es wurden jedoch nur 90% des ausstehenden Betrages bezahlt. Der Rest ist uneinbringlich 
+G2) Spende von Einzahlungsüberschüssen in Höhe von EUR 80,-- an einen gemeinnützigen Verein 
+H2) Zinszahlung in Höhe von EUR 500,-- für Kredit auf ein erworbenes Firmenfahrzeuges 
+I2) Kalkulatorische Zinsen auf das investierte Eigenkapital in Höhe von EUR 1.500,--
