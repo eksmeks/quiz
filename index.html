@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Study Lamp — Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #12151c;
+    --surface: #1c212b;
+    --surface-2: #242a36;
+    --line: #313848;
+    --text: #ece8de;
+    --muted: #8b93a4;
+    --accent: #d9a441;
+    --accent-dim: #6b551f;
+    --correct: #6fb98f;
+    --correct-bg: #1c2a22;
+    --wrong: #d1665f;
+    --wrong-bg: #2a1e1e;
+    --font-display: "Source Serif 4", Georgia, "Iowan Old Style", serif;
+    --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+
+  body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-ui);
+    display: flex;
+    justify-content: center;
+    padding: 48px 20px 64px;
+    line-height: 1.5;
+  }
+
+  /* subtle warm glow, like a desk lamp over the card — one deliberate effect, nothing else */
+  body::before {
+    content: "";
+    position: fixed;
+    top: -10%;
+    left: 50%;
+    width: 900px;
+    height: 900px;
+    transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgba(217,164,65,0.08), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 640px;
+  }
+
+  header.page-head {
+    margin-bottom: 28px;
+  }
+  header.page-head h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.7rem;
+    margin: 0 0 6px;
+    letter-spacing: 0.01em;
+  }
+  header.page-head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+    max-width: 46ch;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 32px;
+  }
+
+  /* ---------- Loader screen ---------- */
+  .field {
+    margin-bottom: 20px;
+  }
+  .field label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .file-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .file-row input[type=file] {
+    color: var(--muted);
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    max-width: 100%;
+  }
+  .file-row input[type=file]::file-selector-button {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    margin-right: 12px;
+    cursor: pointer;
+  }
+  .file-row input[type=file]::file-selector-button:hover { border-color: var(--accent); }
+  .status-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--line);
+    flex-shrink: 0;
+  }
+  .status-dot.ready { background: var(--correct); }
+
+  .format-note {
+    font-size: 0.82rem;
+    color: var(--muted);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 24px;
+  }
+  .format-note code {
+    background: var(--bg);
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: var(--accent);
+    font-size: 0.82rem;
+  }
+
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  button {
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 12px 20px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+  }
+  button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #201705;
+  }
+  .btn-primary:hover:not(:disabled) { transform: translateY(-1px); }
+  .btn-primary:disabled {
+    background: var(--surface-2);
+    color: var(--muted);
+    cursor: not-allowed;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--line);
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .error-msg {
+    color: var(--wrong);
+    font-size: 0.85rem;
+    margin-top: 14px;
+    display: none;
+  }
+
+  /* ---------- Quiz screen ---------- */
+  .progress-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 18px;
+  }
+  .progress-label {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .score-label {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .progress-track {
+    height: 3px;
+    background: var(--surface-2);
+    border-radius: 2px;
+    margin-bottom: 26px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 0.25s ease;
+  }
+
+  .question-text {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    line-height: 1.45;
+    margin: 0 0 26px;
+  }
+
+  .options { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    text-align: left;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 13px 16px;
+    font-family: var(--font-ui);
+    font-size: 0.98rem;
+    cursor: pointer;
+    transition: border-color 0.12s ease, background 0.12s ease;
+  }
+  .option:hover:not(:disabled) { border-color: var(--accent); }
+  .option:disabled { cursor: default; }
+  .option .chip {
+    flex-shrink: 0;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .option.correct {
+    background: var(--correct-bg);
+    border-color: var(--correct);
+  }
+  .option.correct .chip { border-color: var(--correct); color: var(--correct); }
+  .option.wrong {
+    background: var(--wrong-bg);
+    border-color: var(--wrong);
+  }
+  .option.wrong .chip { border-color: var(--wrong); color: var(--wrong); }
+  .option.dimmed { opacity: 0.55; }
+
+  .feedback {
+    margin-top: 18px;
+    font-size: 0.9rem;
+    color: var(--muted);
+    min-height: 1.4em;
+  }
+  .feedback.is-correct { color: var(--correct); }
+  .feedback.is-wrong { color: var(--wrong); }
+
+  .quiz-footer {
+    margin-top: 26px;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  /* ---------- Results screen ---------- */
+  .result-score {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    margin: 4px 0 4px;
+  }
+  .result-sub { color: var(--muted); margin: 0 0 26px; font-size: 0.95rem; }
+  .missed-list { list-style: none; margin: 0 0 26px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .missed-item {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 0.88rem;
+  }
+  .missed-item .q { color: var(--text); margin-bottom: 4px; }
+  .missed-item .a { color: var(--correct); }
+
+  .hidden { display: none !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+
+  @media (max-width: 480px) {
+    .card { padding: 22px; }
+    .question-text { font-size: 1.2rem; }
+    .result-score { font-size: 2.2rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="page-head">
+    <h1>Study Lamp</h1>
+    <p>Load your own question and answer files, then work through them one at a time.</p>
+  </header>
+
+  <!-- LOADER -->
+  <section id="screen-load" class="card">
+    <div class="field">
+      <label for="file-questions">Questions file (.txt — one question per line)</label>
+      <div class="file-row">
+        <span class="status-dot" id="dot-q"></span>
+        <input type="file" id="file-questions" accept=".txt,text/plain">
+      </div>
+    </div>
+    <div class="field">
+      <label for="file-answers">Answers file (.txt — one line per question)</label>
+      <div class="file-row">
+        <span class="status-dot" id="dot-a"></span>
+        <input type="file" id="file-answers" accept=".txt,text/plain">
+      </div>
+    </div>
+
+    <div class="format-note">
+      Use <code>[x]</code> or <code>[+]</code> for a correct option and <code>[ ]</code> or <code>[-]</code> for an incorrect option, separated by <code>|</code>. Multiple correct answers are supported. For a question without answer choices, use <code>ANSWER: ...</code>. Each non-empty question line matches one non-empty answer line.
+    </div>
+
+    <div class="error-msg" id="load-error"></div>
+
+    <div class="actions">
+      <button class="btn-primary" id="btn-start" disabled>Start quiz</button>
+      <button class="btn-ghost" id="btn-sample">Try a sample quiz</button>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="screen-quiz" class="card hidden">
+    <div class="progress-row">
+      <span class="progress-label" id="progress-label">Question 1 of 1</span>
+      <span class="score-label" id="score-label">Score: 0</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+
+    <p class="question-text" id="question-text"></p>
+    <ul class="options" id="options-list"></ul>
+    <p class="feedback" id="feedback"></p>
+
+    <div class="quiz-footer">
+      <button class="btn-primary" id="btn-next" disabled>Next question</button>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="screen-results" class="card hidden">
+    <p class="progress-label">Quiz complete</p>
+    <p class="result-score" id="result-score">0 / 0</p>
+    <p class="result-sub" id="result-sub"></p>
+    <ul class="missed-list" id="missed-list"></ul>
+    <div class="actions">
+      <button class="btn-primary" id="btn-restart">Retake this quiz</button>
+      <button class="btn-ghost" id="btn-new-files">Load different files</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  const letters = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N"];
+
+  const el = (id) => document.getElementById(id);
+
+  const screenLoad = el("screen-load");
+  const screenQuiz = el("screen-quiz");
+  const screenResults = el("screen-results");
+
+  const fileQ = el("file-questions");
+  const fileA = el("file-answers");
+  const dotQ = el("dot-q");
+  const dotA = el("dot-a");
+  const btnStart = el("btn-start");
+  const btnSample = el("btn-sample");
+  const loadError = el("load-error");
+
+  let rawQuestions = null;
+  let rawAnswers = null;
+  let quiz = [];       // [{question, options:[{text, correct}]}]
+  let order = [];      // question indices, in play order
+  let current = 0;
+  let score = 0;
+  let missed = [];
+  let answered = false;
+
+  function readFile(input, onDone) {
+    const f = input.files && input.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => onDone(String(reader.result));
+    reader.onerror = () => showError("Could not read " + f.name + ".");
+    reader.readAsText(f);
+  }
+
+  function showError(msg) {
+    loadError.textContent = msg;
+    loadError.style.display = "block";
+  }
+  function clearError() {
+    loadError.style.display = "none";
+    loadError.textContent = "";
+  }
+
+  fileQ.addEventListener("change", () => {
+    readFile(fileQ, (text) => {
+      rawQuestions = text;
+      dotQ.classList.add("ready");
+      checkReady();
+    });
+  });
+  fileA.addEventListener("change", () => {
+    readFile(fileA, (text) => {
+      rawAnswers = text;
+      dotA.classList.add("ready");
+      checkReady();
+    });
+  });
+
+  function checkReady() {
+    btnStart.disabled = !(rawQuestions && rawAnswers);
+  }
+
+  function parseQuiz(qText, aText) {
+    const qLines = qText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    const aLines = aText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    if (!qLines.length) throw new Error("The questions file is empty.");
+    if (qLines.length !== aLines.length) throw new Error("The files don't line up: " + qLines.length + " question(s) but " + aLines.length + " answer line(s).");
+    return qLines.map((question, i) => {
+      const line = aLines[i];
+      if (/^ANSWER\s*:/i.test(line)) return { question, options: [], directAnswer: line.replace(/^ANSWER\s*:/i, "").trim() };
+      const parts = line.split("|").map(s => s.trim()).filter(Boolean);
+      const marked = parts.some(p => /^\[[x+\- ]\]/i.test(p));
+      const options = parts.map((part, idx) => {
+        if (/^\[(x|\+)\]\s*/i.test(part)) return { text: part.replace(/^\[(x|\+)\]\s*/i, ""), correct: true };
+        if (/^\[(\s|-)\]\s*/i.test(part)) return { text: part.replace(/^\[(\s|-)\]\s*/i, ""), correct: false };
+        return { text: part, correct: !marked && idx === 0 };
+      });
+      if (!options.length || !options.some(o => o.correct)) throw new Error("Line " + (i + 1) + " needs at least one correct answer marked [x] or [+].");
+      for (let j = options.length - 1; j > 0; j--) { const k = Math.floor(Math.random() * (j + 1)); [options[j], options[k]] = [options[k], options[j]]; }
+      return { question, options, directAnswer: null };
+    });
+  }
+
+  function beginQuiz() {
+    clearError();
+    try {
+      quiz = parseQuiz(rawQuestions, rawAnswers);
+    } catch (e) {
+      showError(e.message);
+      return;
+    }
+    order = quiz.map((_, i) => i);
+    for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+    }
+    current = 0;
+    score = 0;
+    missed = [];
+    screenLoad.classList.add("hidden");
+    screenResults.classList.add("hidden");
+    screenQuiz.classList.remove("hidden");
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    answered = false;
+    const item = quiz[order[current]];
+    el("progress-label").textContent = "Question " + (current + 1) + " of " + order.length;
+    el("score-label").textContent = "Score: " + score;
+    el("progress-fill").style.width = (current / order.length * 100) + "%";
+    el("question-text").textContent = item.question;
+    el("feedback").textContent = ""; el("feedback").className = "feedback";
+    const list = el("options-list"); list.innerHTML = "";
+    const next = el("btn-next"); next.disabled = false;
+    if (!item.options.length) {
+      const li = document.createElement("li"); li.className = "option"; li.style.cursor = "default";
+      li.innerHTML = '<span class="chip">?</span><span>No answer options — click “Show answer”.</span>'; list.appendChild(li);
+      next.textContent = "Show answer"; next.onclick = () => showDirectAnswer(item); return;
+    }
+    const multi = item.options.filter(o => o.correct).length > 1;
+    item.options.forEach((opt, idx) => {
+      const li = document.createElement("li"), btn = document.createElement("button");
+      btn.className = "option"; btn.type = "button";
+      btn.innerHTML = '<span class="chip">' + (letters[idx] || idx + 1) + '</span><span>' + escapeHtml(opt.text) + '</span>';
+      btn.addEventListener("click", () => {
+        if (answered) return;
+        if (multi) { btn.classList.toggle("selected"); btn.style.borderColor = btn.classList.contains("selected") ? "var(--accent)" : ""; }
+        else selectOption(btn, opt, item);
+      }); li.appendChild(btn); list.appendChild(li);
+    });
+    next.textContent = multi ? "Check answer" : "Next question";
+    next.onclick = multi ? () => checkMultiple(item) : nextQuestion;
+    if (multi) el("feedback").textContent = "Multiple answers are correct. Select all that apply, then click Check answer.";
+  }
+
+  function escapeHtml(s) {
+    const d = document.createElement("div");
+    d.textContent = s;
+    return d.innerHTML;
+  }
+
+  function selectOption(btn, opt, item) {
+    if (answered) return; answered = true;
+    const buttons = Array.from(document.querySelectorAll(".option"));
+    buttons.forEach(b => b.disabled = true);
+    buttons.forEach((b, idx) => { if (item.options[idx].correct) b.classList.add("correct"); else b.classList.add("dimmed"); });
+    const feedback = el("feedback");
+    if (opt.correct) { score++; feedback.textContent = "Correct."; feedback.className = "feedback is-correct"; }
+    else { btn.classList.remove("dimmed"); btn.classList.add("wrong"); feedback.textContent = "Not quite — the correct answer is highlighted."; feedback.className = "feedback is-wrong"; missed.push({question:item.question, correct:item.options.filter(o=>o.correct).map(o=>o.text).join(", ")}); }
+    el("score-label").textContent = "Score: " + score; el("btn-next").disabled = false; el("progress-fill").style.width = ((current+1)/order.length*100)+"%";
+  }
+
+  function checkMultiple(item) {
+    if (answered) return;
+    const buttons = Array.from(document.querySelectorAll(".option"));
+    const selected = new Set(buttons.map((b,i)=>b.classList.contains("selected")?i:-1).filter(i=>i>=0));
+    const correct = new Set(item.options.map((o,i)=>o.correct?i:-1).filter(i=>i>=0));
+    answered = true; buttons.forEach((b,i)=>{ b.disabled=true; if(item.options[i].correct)b.classList.add("correct"); else if(selected.has(i)){b.classList.remove("selected");b.classList.add("wrong")} else b.classList.add("dimmed"); });
+    const exact = selected.size===correct.size && [...correct].every(i=>selected.has(i));
+    const feedback=el("feedback");
+    if(exact){score++;feedback.textContent="Correct — all correct answers were selected.";feedback.className="feedback is-correct";}
+    else{feedback.textContent="Not quite — all correct answers are highlighted.";feedback.className="feedback is-wrong";missed.push({question:item.question,correct:item.options.filter(o=>o.correct).map(o=>o.text).join(", ")});}
+    el("score-label").textContent="Score: "+score; el("btn-next").textContent=current===order.length-1?"See results":"Next question"; el("btn-next").onclick=nextQuestion;
+  }
+
+  function showDirectAnswer(item) {
+    if (answered) return; answered=true; const list=el("options-list"); list.innerHTML=""; const li=document.createElement("li"); li.className="option correct"; li.style.cursor="default"; li.innerHTML='<span class="chip">✓</span><span>'+escapeHtml(item.directAnswer || "No answer provided.")+'</span>'; list.appendChild(li);
+    el("feedback").textContent="Answer revealed."; el("feedback").className="feedback is-correct"; el("btn-next").textContent=current===order.length-1?"See results":"Next question"; el("btn-next").onclick=nextQuestion; el("progress-fill").style.width=((current+1)/order.length*100)+"%";
+  }
+
+  function nextQuestion() {
+    if (current < order.length - 1) {
+      current += 1;
+      renderQuestion();
+    } else {
+      showResults();
+    }
+  }
+
+  function showResults() {
+    screenQuiz.classList.add("hidden");
+    screenResults.classList.remove("hidden");
+    el("result-score").textContent = score + " / " + order.length;
+    const pct = Math.round((score / order.length) * 100);
+    el("result-sub").textContent = pct + "% correct.";
+
+    const list = el("missed-list");
+    list.innerHTML = "";
+    if (missed.length === 0) {
+      const li = document.createElement("li");
+      li.className = "missed-item";
+      li.innerHTML = '<span class="a">Every question, correct. Nothing to review.</span>';
+      list.appendChild(li);
+    } else {
+      missed.forEach((m) => {
+        const li = document.createElement("li");
+        li.className = "missed-item";
+        li.innerHTML = '<div class="q">' + escapeHtml(m.question) + '</div><div class="a">Correct answer: ' + escapeHtml(m.correct) + '</div>';
+        list.appendChild(li);
+      });
+    }
+  }
+
+  function loadSample() {
+    rawQuestions = [
+      "A) Bezahlung einer Rechnung in Höhe von EUR 1.000,--"
+      "B) Bezahlung von Löhnen in Höhe von EUR 2.000,--"
+      "C) Zahlung einer Geldspende in Höhe von EUR 1.500,--"
+      "D) Kreditaufnahme in Höhe von EUR 400,--"
+      "E) Kalkulatorische Abschreibung in Höhe von EUR 2.500,-- bei bilanzieller AfA in Höhe von EUR 2.000,--"
+      "F) Kauf von Rohstoffen auf Ziel und sofortigen Verbrauch in Höhe von EUR 500,--"
+      "G) Barkauf von Rohstoffen mit anschließendem Verbleib im Lager in Höhe von 3.000,--"
+      "H) Steuernachzahlung für das Vorjahr in Höhe von 1.000,--"
+      "I) Tilgung eines Annuitätendarlehens von 2.000,--"
+      "J) Kalkulatorischer Unternehmerlohn im Umfang von 800,--"
+      "K) Körperschaftssteuer in Höhe von 1.500,-- wird gezahlt"
+      "L) Mietzahlung für Firmengebäude in Höhe von 8.000,--"
+      "A2) Abschreibung eines Fahrzeuges aus dem Fuhrpark um EUR 5.000,- (kalkulatorische Abschreibung in Höhe von EUR 5.500,--)"
+      "B2) Verkauf eines alten PKW, der bereits bilanziell und kalkulatorisch vollständig abgeschrieben war, für einen Restwert von EUR 1.100,--"
+      "C2) Einkauf und sofortige Bezahlung von Waren im Wert von EUR 1.000,--. Die Waren werden erst später verkauft. "
+      "D2) Zerstörung von 40% der Waren (1000€) durch Brand "
+      "E2) Verkauf der verbleibenden Waren auf Ziel für 1.200,--"
+      "F2) Bezahlung der auf Ziel verkauften Waren (1200€), es wurden jedoch nur 90% des ausstehenden Betrages bezahlt. Der Rest ist uneinbringlich "
+      "G2) Spende von Einzahlungsüberschüssen in Höhe von EUR 80,-- an einen gemeinnützigen Verein "
+      "H2) Zinszahlung in Höhe von EUR 500,-- für Kredit auf ein erworbenes Firmenfahrzeuges "
+      "I2) Kalkulatorische Zinsen auf das investierte Eigenkapital in Höhe von EUR 1.500,--"
+    ].join("\n");
+    rawAnswers = [
+      "[-] Einzahlung | [+] Auszahlung | [-] Einnahme | [-] Ausgabe | [-] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [-] A. zweckmäßig | [-] Ertrag | [-] Grundkosten | [-] Zusatzkosten "
+      "[-] Einzahlung | [+] Auszahlung | [-] Einnahme | [+] Ausgabe | [-] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [+] A. zweckmäßig | [-] Ertrag | [-] Grundkosten | [-] Zusatzkosten "
+      "[-] Einzahlung | [+] Auszahlung | [-] Einnahme | [+] Ausgabe | [+] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [-] A. zweckmäßig | [-] Ertrag | [-] Grundkosten | [-] Zusatzkosten "
+      "[+] Einzahlung | [-] Auszahlung | [-] Einnahme | [-] Ausgabe | [-] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [-] A. zweckmäßig | [-] Ertrag | [-] Grundkosten | [-] Zusatzkosten "
+      "[-] Einzahlung | [-] Auszahlung | [-] Einnahme | [-] Ausgabe | [-] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [+] A. zweckmäßig | [-] Ertrag | [+] Grundkosten 2000 | [+] Zusatzkosten 500 "
+      "[-] Einzahlung | [-] Auszahlung | [-] Einnahme | [+] Ausgabe | [-] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [+] A. zweckmäßig | [-] Ertrag | [+] Grundkosten | [-] Zusatzkosten "
+      "[-] Einzahlung | [+] Auszahlung | [-] Einnahme | [+] Ausgabe | [-] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [-] A. zweckmäßig | [-] Ertrag | [-] Grundkosten | [-] Zusatzkosten "
+      "[-] Einzahlung | [+] Auszahlung | [-] Einnahme | [+] Ausgabe | [-] A. betriebsfremd | [+] A. periodenfremd | [-] A. außerordentl. | [-] A. zweckmäßig | [-] Ertrag | [-] Grundkosten | [-] Zusatzkosten "
+      "[-] Einzahlung | [+] Auszahlung | [-] Einnahme | [-] Ausgabe | [-] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [-] A. zweckmäßig | [-] Ertrag | [-] Grundkosten | [-] Zusatzkosten "
+      "[-] Einzahlung | [-] Auszahlung | [-] Einnahme | [-] Ausgabe | [-] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [-] A. zweckmäßig | [-] Ertrag | [-] Grundkosten | [+] Zusatzkosten "
+      "[-] Einzahlung | [+] Auszahlung | [-] Einnahme | [+] Ausgabe | [-] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [+] A. zweckmäßig | [-] Ertrag | [+] Grundkosten | [-] Zusatzkosten "
+      "[-] Einzahlung | [+] Auszahlung | [-] Einnahme | [+] Ausgabe | [-] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [+] A. zweckmäßig | [-] Ertrag | [-] Grundkosten | [-] Zusatzkosten "
+      "[-] Einzahlung | [-] Auszahlung | [-] Einnahme | [-] Ausgabe | [-] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [+] A. zweckmäßig | [-] Ertrag | [+] Grundkosten 5000 | [+] Zusatzkosten 500"
+      "[+] Einzahlung | [-] Auszahlung | [+] Einnahme | [-] Ausgabe | [-] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [-] A. zweckmäßig | [+] Ertrag | [-] Grundkosten | [-] Zusatzkosten "
+      "[-] Einzahlung | [+] Auszahlung | [-] Einnahme | [+] Ausgabe | [-] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [+] A. zweckmäßig | [-] Ertrag | [-] Grundkosten | [-] Zusatzkosten "
+      "[-] Einzahlung | [-] Auszahlung | [-] Einnahme | [-] Ausgabe | [-] A. betriebsfremd | [-] A. periodenfremd | [+] A. außerordentl. | [-] A. zweckmäßig | [-] Ertrag | [-] Grundkosten | [-] Zusatzkosten "
+      "[-] Einzahlung | [-] Auszahlung | [+] Einnahme 1200 | [-] Ausgabe | [-] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [+] A. zweckmäßig 600 | [+] Ertrag 1200 | [+] Grundkosten 600 | [-] Zusatzkosten "
+      "[+] Einzahlung 1080 | [-] Auszahlung | [-] Einnahme | [+] Ausgabe 120 | [-] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [+] A. zweckmäßig 120 | [-] Ertrag | [+] Grundkosten 120 | [-] Zusatzkosten "
+      "[-] Einzahlung | [-] Auszahlung | [-] Einnahme | [-] Ausgabe | [+] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [-] A. zweckmäßig | [-] Ertrag | [+] Grundkosten | [-] Zusatzkosten "
+      "[-] Einzahlung | [+] Auszahlung | [-] Einnahme | [+] Ausgabe | [-] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [+] A. zweckmäßig | [-] Ertrag | [+] Grundkosten | [-] Zusatzkosten "
+      "[-] Einzahlung | [+] Auszahlung | [-] Einnahme | [-] Ausgabe | [-] A. betriebsfremd | [-] A. periodenfremd | [-] A. außerordentl. | [+] A. zweckmäßig | [-] Ertrag | [-] Grundkosten | [+] Zusatzkosten "
+    ].join("\n");
+    dotQ.classList.add("ready");
+    dotA.classList.add("ready");
+    clearError();
+    beginQuiz();
+  }
+
+  btnStart.addEventListener("click", beginQuiz);
+  btnSample.addEventListener("click", loadSample);
+  el("btn-restart").addEventListener("click", () => {
+    order = quiz.map((_, i) => i);
+    for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+    }
+    current = 0; score = 0; missed = [];
+    screenResults.classList.add("hidden");
+    screenQuiz.classList.remove("hidden");
+    renderQuestion();
+  });
+  el("btn-new-files").addEventListener("click", () => {
+    rawQuestions = null; rawAnswers = null;
+    fileQ.value = ""; fileA.value = "";
+    dotQ.classList.remove("ready"); dotA.classList.remove("ready");
+    btnStart.disabled = true;
+    screenResults.classList.add("hidden");
+    screenLoad.classList.remove("hidden");
+  });
+})();
+</script>
+</body>
+</html>
